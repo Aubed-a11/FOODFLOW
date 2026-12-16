@@ -1,0 +1,147 @@
+@startuml
+title FOODFLOW - UML-04D : Payment Service
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide methods
+
+package "Payment Service" {
+  class Payment <<Entity>> {
+    - id: UUID
+    - orderId: UUID
+    - customerUserId: UUID
+    - amount: BigDecimal
+    - currency: CurrencyCode
+    - method: PaymentMethod
+    - provider: PaymentProvider
+    - status: PaymentStatus
+    - providerTransactionId: String
+    - idempotencyKey: String
+    - createdAt: Instant
+    - updatedAt: Instant
+    - confirmedAt: Instant
+  }
+
+  class PaymentAttempt <<Entity>> {
+    - id: UUID
+    - paymentId: UUID
+    - attemptNumber: Integer
+    - providerSessionId: String
+    - checkoutUrl: String
+    - status: PaymentAttemptStatus
+    - failureCode: String
+    - failureMessage: String
+    - createdAt: Instant
+    - completedAt: Instant
+  }
+
+  class Refund <<Entity>> {
+    - id: UUID
+    - paymentId: UUID
+    - amount: BigDecimal
+    - currency: CurrencyCode
+    - status: RefundStatus
+    - providerRefundId: String
+    - reason: String
+    - idempotencyKey: String
+    - requestedAt: Instant
+    - confirmedAt: Instant
+    - failureReason: String
+  }
+
+  class WebhookEvent <<Entity>> {
+    - id: UUID
+    - provider: PaymentProvider
+    - providerEventId: String
+    - eventType: String
+    - payload: String
+    - signatureValid: Boolean
+    - processingStatus: WebhookProcessingStatus
+    - receivedAt: Instant
+    - processedAt: Instant
+  }
+
+  enum CurrencyCode {
+    MAD
+  }
+
+  enum PaymentMethod {
+    ONLINE
+    CASH_ON_DELIVERY
+  }
+
+  enum PaymentProvider {
+    YOUCAN_PAY
+    CASH
+  }
+
+  enum PaymentStatus {
+    PENDING
+    REQUIRES_ACTION
+    CONFIRMED
+    FAILED
+    CANCELLED
+    REFUND_PENDING
+    PARTIALLY_REFUNDED
+    REFUNDED
+    REFUND_FAILED
+    TO_COLLECT
+    COLLECTED
+  }
+
+  enum PaymentAttemptStatus {
+    CREATED
+    REDIRECTED
+    SUCCEEDED
+    FAILED
+    EXPIRED
+  }
+
+  enum RefundStatus {
+    REQUESTED
+    PROCESSING
+    SUCCEEDED
+    FAILED
+  }
+
+  enum WebhookProcessingStatus {
+    RECEIVED
+    VERIFIED
+    PROCESSED
+    REJECTED
+    ERROR
+  }
+
+  Payment "1" *-- "0..*" PaymentAttempt
+  Payment "1" *-- "0..*" Refund
+  Payment "1" -- "0..*" WebhookEvent : événements associés
+  Payment --> CurrencyCode
+  Payment --> PaymentMethod
+  Payment --> PaymentProvider
+  Payment --> PaymentStatus
+  PaymentAttempt --> PaymentAttemptStatus
+  Refund --> RefundStatus
+  Refund --> CurrencyCode
+  WebhookEvent --> WebhookProcessingStatus
+}
+
+note right of Payment
+  orderId et customerUserId sont
+  des identifiants externes.
+  Aucun lien JPA inter-microservices.
+  Tous les montants sont en MAD.
+end note
+
+note bottom of WebhookEvent
+  Vérifier la signature avant traitement.
+  Dédupliquer avec providerEventId.
+  Le retour navigateur ne confirme
+  jamais à lui seul le paiement.
+end note
+
+note bottom of Refund
+  REFUND_PENDING reste actif tant que
+  le prestataire n'a pas confirmé.
+end note
+
+@enduml

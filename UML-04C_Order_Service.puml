@@ -1,0 +1,125 @@
+@startuml
+title FOODFLOW - UML-04C : Order Service
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide methods
+
+package "Order Service" {
+
+  class Order <<Entity>> {
+    - id: UUID
+    - customerUserId: UUID
+    - restaurantId: UUID
+    - orderNumber: String
+    - status: OrderStatus
+    - paymentMethod: PaymentMethod
+    - subtotal: BigDecimal
+    - deliveryFee: BigDecimal
+    - totalAmount: BigDecimal
+    - currency: CurrencyCode
+    - deliveryStreet: String
+    - deliveryCity: String
+    - deliveryRegion: String
+    - deliveryCountry: String
+    - customerNote: String
+    - createdAt: Instant
+    - updatedAt: Instant
+    - confirmedAt: Instant
+    - cancelledAt: Instant
+  }
+
+  class OrderItem <<Entity>> {
+    - id: UUID
+    - orderId: UUID
+    - menuItemId: UUID
+    - itemName: String
+    - unitPrice: BigDecimal
+    - quantity: Integer
+    - subtotal: BigDecimal
+    - currency: CurrencyCode
+  }
+
+  class SagaExecution <<Entity>> {
+    - id: UUID
+    - orderId: UUID
+    - currentStep: String
+    - state: SagaStatus
+    - correlationId: UUID
+    - startedAt: Instant
+    - updatedAt: Instant
+    - completedAt: Instant
+    - lastError: String
+  }
+
+  class OrderEvent <<Entity>> {
+    - id: UUID
+    - orderId: UUID
+    - eventType: String
+    - eventPayload: String
+    - correlationId: UUID
+    - occurredAt: Instant
+  }
+
+  enum OrderStatus {
+    PENDING_PAYMENT
+    PENDING_RESTAURANT
+    CONFIRMED
+    PREPARING
+    READY_FOR_PICKUP
+    OUT_FOR_DELIVERY
+    DELIVERED
+    REJECTED
+    CANCELLED
+  }
+
+  enum PaymentMethod {
+    ONLINE
+    CASH_ON_DELIVERY
+  }
+
+  enum CurrencyCode {
+    MAD
+  }
+
+  enum SagaStatus {
+    STARTED
+    WAITING
+    COMPLETED
+    COMPENSATING
+    FAILED
+  }
+
+  Order "1" *-- "1..*" OrderItem : contient
+  Order "1" *-- "0..1" SagaExecution : orchestration
+  Order "1" *-- "0..*" OrderEvent : historique
+  Order --> OrderStatus
+  Order --> PaymentMethod
+  Order --> CurrencyCode
+  OrderItem --> CurrencyCode
+  SagaExecution --> SagaStatus
+}
+
+note right of Order
+  customerUserId et restaurantId sont
+  des identifiants externes.
+  Pas de relation JPA inter-service.
+  Les montants sont exprimés en MAD.
+end note
+
+note bottom of OrderItem
+  itemName et unitPrice sont des snapshots.
+  Une modification ultérieure du menu
+  ne modifie pas une ancienne commande.
+end note
+
+note bottom of SagaExecution
+  L'orchestration coordonne les étapes.
+  Les commandes et événements sont traités
+  de façon idempotente.
+end note
+
+note "Règle : une commande utilise une seule devise. Pour FOODFLOW Maroc : MAD." as N1
+N1 .. Order
+
+@enduml

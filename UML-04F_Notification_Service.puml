@@ -1,0 +1,114 @@
+@startuml
+title FOODFLOW - UML-04F : Notification Service
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide methods
+
+package "Notification Service" {
+  class Notification <<Entity>> {
+    - id: UUID
+    - recipientUserId: UUID
+    - templateId: UUID
+    - eventId: UUID
+    - correlationId: UUID
+    - channel: NotificationChannel
+    - priority: NotificationPriority
+    - status: NotificationStatus
+    - subject: String
+    - renderedContent: String
+    - destination: String
+    - scheduledAt: Instant
+    - sentAt: Instant
+    - createdAt: Instant
+  }
+
+  class NotificationTemplate <<Entity>> {
+    - id: UUID
+    - code: String
+    - name: String
+    - channel: NotificationChannel
+    - language: String
+    - subjectTemplate: String
+    - bodyTemplate: String
+    - active: Boolean
+    - createdAt: Instant
+    - updatedAt: Instant
+  }
+
+  class NotificationPreference <<Entity>> {
+    - id: UUID
+    - userId: UUID
+    - channel: NotificationChannel
+    - enabled: Boolean
+    - language: String
+    - updatedAt: Instant
+  }
+
+  class NotificationAttempt <<Entity>> {
+    - id: UUID
+    - notificationId: UUID
+    - provider: String
+    - providerMessageId: String
+    - attemptNumber: Integer
+    - status: AttemptStatus
+    - errorCode: String
+    - errorMessage: String
+    - attemptedAt: Instant
+  }
+
+  enum NotificationChannel {
+    PUSH
+    EMAIL
+    SMS
+  }
+
+  enum NotificationStatus {
+    PENDING
+    SCHEDULED
+    PROCESSING
+    SENT
+    DELIVERED
+    FAILED
+    CANCELLED
+  }
+
+  enum NotificationPriority {
+    LOW
+    NORMAL
+    HIGH
+    CRITICAL
+  }
+
+  enum AttemptStatus {
+    SUCCESS
+    FAILURE
+    TIMEOUT
+  }
+
+  Notification "0..*" --> "0..1" NotificationTemplate : uses
+  Notification "1" *-- "0..*" NotificationAttempt
+  Notification --> NotificationChannel
+  Notification --> NotificationStatus
+  Notification --> NotificationPriority
+  NotificationAttempt --> AttemptStatus
+  NotificationPreference --> NotificationChannel
+}
+
+note right of Notification
+  recipientUserId references User Service.
+  eventId and correlationId support
+  traceability and idempotent processing.
+end note
+
+note bottom of NotificationAttempt
+  Retry policy must be bounded.
+  Failed messages can be sent to a DLQ.
+end note
+
+note bottom of NotificationPreference
+  Preferences are applied subject to
+  essential operational and legal notices.
+end note
+
+@enduml

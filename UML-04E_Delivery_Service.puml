@@ -1,0 +1,153 @@
+@startuml
+title FOODFLOW - UML-04E : Delivery Service
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide methods
+
+package "Delivery Service" {
+
+  class Courier <<Entity>> {
+    - id: UUID
+    - userId: UUID
+    - vehicleType: String
+    - vehicleRegistration: String
+    - status: CourierStatus
+    - isVerified: Boolean
+    - lastLatitude: BigDecimal
+    - lastLongitude: BigDecimal
+    - lastLocationAt: Instant
+    - createdAt: Instant
+    - updatedAt: Instant
+  }
+
+  class Delivery <<Entity>> {
+    - id: UUID
+    - orderId: UUID
+    - courierId: UUID
+    - status: DeliveryStatus
+    - pickupAddress: String
+    - pickupCity: String
+    - pickupLatitude: BigDecimal
+    - pickupLongitude: BigDecimal
+    - dropoffAddress: String
+    - dropoffCity: String
+    - dropoffLatitude: BigDecimal
+    - dropoffLongitude: BigDecimal
+    - deliveryFee: BigDecimal
+    - currency: CurrencyCode
+    - requestedAt: Instant
+    - assignedAt: Instant
+    - pickedUpAt: Instant
+    - deliveredAt: Instant
+    - createdAt: Instant
+    - updatedAt: Instant
+  }
+
+  class DeliveryOffer <<Entity>> {
+    - id: UUID
+    - deliveryId: UUID
+    - courierId: UUID
+    - status: OfferStatus
+    - offeredAt: Instant
+    - expiresAt: Instant
+    - respondedAt: Instant
+    - rejectionReason: String
+  }
+
+  class DeliveryAttempt <<Entity>> {
+    - id: UUID
+    - deliveryId: UUID
+    - attemptNumber: Integer
+    - startedAt: Instant
+    - completedAt: Instant
+    - result: String
+    - couriersNotified: Integer
+  }
+
+  class DeliveryEscalation <<Entity>> {
+    - id: UUID
+    - deliveryId: UUID
+    - reason: String
+    - status: EscalationStatus
+    - escalatedAt: Instant
+    - resolvedAt: Instant
+    - resolvedByUserId: UUID
+    - resolutionNote: String
+  }
+
+  enum CourierStatus {
+    OFFLINE
+    AVAILABLE
+    BUSY
+    SUSPENDED
+  }
+
+  enum DeliveryStatus {
+    PENDING_ASSIGNMENT
+    ASSIGNED
+    PICKED_UP
+    IN_TRANSIT
+    DELIVERED
+    CANCELLED
+    UNASSIGNED_ESCALATED
+  }
+
+  enum OfferStatus {
+    SENT
+    ACCEPTED
+    REJECTED
+    EXPIRED
+    CANCELLED
+  }
+
+  enum EscalationStatus {
+    OPEN
+    IN_PROGRESS
+    RESOLVED
+    CLOSED
+  }
+
+  enum CurrencyCode {
+    MAD
+  }
+
+  Courier "0..1" -- "0..*" Delivery : assigned to
+  Delivery "1" *-- "0..*" DeliveryOffer
+  Courier "1" -- "0..*" DeliveryOffer : receives
+  Delivery "1" *-- "0..*" DeliveryAttempt
+  Delivery "1" *-- "0..*" DeliveryEscalation
+  Delivery --> DeliveryStatus
+  Courier --> CourierStatus
+  DeliveryOffer --> OfferStatus
+  DeliveryEscalation --> EscalationStatus
+  Delivery --> CurrencyCode
+}
+
+note right of Courier
+  userId references User Service.
+  No cross-service JPA relation.
+  Location data must be access-controlled
+  and retained only as needed.
+end note
+
+note right of Delivery
+  orderId references Order Service.
+  The delivery fee is recorded in MAD.
+  Payment collection is confirmed through
+  Payment Service, not managed here.
+end note
+
+note bottom of DeliveryOffer
+  A courier may accept an offer.
+  Only one courier can be assigned
+  to a delivery at a time.
+end note
+
+note bottom of DeliveryEscalation
+  Opened after the configured retry
+  and timeout policy is exhausted.
+  An administrator resolves the case.
+end note
+
+@enduml

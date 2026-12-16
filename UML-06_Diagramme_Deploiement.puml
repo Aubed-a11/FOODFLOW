@@ -1,0 +1,155 @@
+@startuml
+ title FOODFLOW - UML-06 : Diagramme de déploiement
+
+ skinparam shadowing false
+ skinparam componentStyle rectangle
+ skinparam defaultTextAlignment center
+
+ node "Poste utilisateur" as client {
+   artifact "Navigateur Web" as browser
+   artifact "Application React + TypeScript" as frontend
+ }
+
+ cloud "Internet / HTTPS" as internet
+
+ node "Hôte Docker - Environnement FOODFLOW" as host {
+
+   node "Réseau Docker : frontend-net" as frontnet {
+     node "Conteneur Reverse Proxy" as proxy {
+       artifact "Nginx / TLS termination" as nginx
+     }
+     node "Conteneur API Gateway" as gateway {
+       artifact "Spring Cloud Gateway" as apigw
+     }
+   }
+
+   node "Réseau Docker : backend-net" as backnet {
+     node "Conteneur Discovery" as discovery {
+       artifact "Eureka Server" as eureka
+     }
+     node "Conteneur Configuration" as config {
+       artifact "Spring Cloud Config Server" as cfg
+     }
+
+     node "Conteneur User Service" as us {
+       artifact "User Service - Spring Boot" as userapp
+     }
+     node "Conteneur Restaurant Service" as rs {
+       artifact "Restaurant Service - Spring Boot" as restaurantapp
+     }
+     node "Conteneur Order Service" as os {
+       artifact "Order Service - Spring Boot" as orderapp
+     }
+     node "Conteneur Payment Service" as ps {
+       artifact "Payment Service - Spring Boot" as paymentapp
+     }
+     node "Conteneur Delivery Service" as ds {
+       artifact "Delivery Service - Spring Boot" as deliveryapp
+     }
+     node "Conteneur Notification Service" as ns {
+       artifact "Notification Service - Spring Boot" as notificationapp
+     }
+
+     node "Conteneur Kafka" as kafka {
+       artifact "Kafka Broker" as broker
+     }
+
+     node "Conteneur PostgreSQL - User" as dbu {
+       database "foodflow_user_db" as userdb
+     }
+     node "Conteneur PostgreSQL - Restaurant" as dbr {
+       database "foodflow_restaurant_db" as restaurantdb
+     }
+     node "Conteneur PostgreSQL - Order" as dbo {
+       database "foodflow_order_db" as orderdb
+     }
+     node "Conteneur PostgreSQL - Payment" as dbp {
+       database "foodflow_payment_db" as paymentdb
+     }
+     node "Conteneur PostgreSQL - Delivery" as dbd {
+       database "foodflow_delivery_db" as deliverydb
+     }
+     node "Conteneur PostgreSQL - Notification" as dbn {
+       database "foodflow_notification_db" as notificationdb
+     }
+   }
+ }
+
+ cloud "Prestataire externe" as external {
+   node "YouCan Pay" as youcan {
+     artifact "API de paiement" as payapi
+     artifact "Webhook de transaction" as webhook
+   }
+ }
+
+ browser --> internet : HTTPS
+ internet --> nginx : HTTPS
+ nginx --> apigw : HTTP interne
+ apigw --> userapp : REST
+ apigw --> restaurantapp : REST
+ apigw --> orderapp : REST
+ apigw --> paymentapp : REST
+ apigw --> deliveryapp : REST
+ apigw --> notificationapp : REST
+
+ userapp --> userdb : JDBC
+ restaurantapp --> restaurantdb : JDBC
+ orderapp --> orderdb : JDBC
+ paymentapp --> paymentdb : JDBC
+ deliveryapp --> deliverydb : JDBC
+ notificationapp --> notificationdb : JDBC
+
+ userapp --> eureka : découverte
+ restaurantapp --> eureka : découverte
+ orderapp --> eureka : découverte
+ paymentapp --> eureka : découverte
+ deliveryapp --> eureka : découverte
+ notificationapp --> eureka : découverte
+ apigw --> eureka : résolution des services
+
+ userapp --> cfg : configuration
+ restaurantapp --> cfg : configuration
+ orderapp --> cfg : configuration
+ paymentapp --> cfg : configuration
+ deliveryapp --> cfg : configuration
+ notificationapp --> cfg : configuration
+ apigw --> cfg : configuration
+
+ userapp <--> broker : événements Kafka
+ restaurantapp <--> broker : événements Kafka
+ orderapp <--> broker : événements Kafka
+ paymentapp <--> broker : événements Kafka
+ deliveryapp <--> broker : événements Kafka
+ notificationapp <--> broker : événements Kafka
+
+ paymentapp --> payapi : API HTTPS
+ webhook --> paymentapp : HTTPS entrant
+
+ note right of host
+   Déploiement local prévu avec Docker Compose.
+   Chaque microservice est une application Spring Boot
+   exécutée dans son propre conteneur.
+   Java 21 pour les services backend.
+ end note
+
+ note bottom of backnet
+   Principe Database per Service :
+   chaque microservice possède sa base logique dédiée.
+   Aucun accès SQL direct à la base d'un autre service.
+ end note
+
+ note right of paymentapp
+   Les secrets, clés API et identifiants marchands
+   sont fournis par variables d'environnement
+   ou gestionnaire de secrets, jamais codés en dur.
+   Devise métier : MAD, sous réserve de validation
+   de la prise en charge par le compte marchand.
+ end note
+
+ note bottom of kafka
+   Kafka transporte les événements asynchrones.
+   Les échanges synchrones utilisent REST via Gateway
+   ou entre services selon les contrats définis.
+ end note
+
+@enduml

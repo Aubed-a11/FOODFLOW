@@ -1,0 +1,143 @@
+@startuml
+ title FOODFLOW - UML-05 : Diagramme de composants
+
+left to right direction
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+
+actor "Utilisateur\n(Client / Restaurateur /\nLivreur / Administrateur)" as User
+
+package "Couche présentation" {
+  component "Application Web FOODFLOW\nReact + TypeScript" as Frontend
+}
+
+package "Couche d'entrée et sécurité" {
+  component "Spring Cloud Gateway\nRoutage REST / filtres" as Gateway
+  component "Service de sécurité\nJWT / validation des rôles" as Security
+}
+
+package "Infrastructure Spring Cloud" {
+  component "Eureka Server\nDécouverte des services" as Eureka
+  component "Config Server\nConfiguration centralisée" as Config
+}
+
+package "Microservices métier - Java 21 / Spring Boot" {
+  component "User Service" as UserSvc
+  component "Restaurant Service" as RestaurantSvc
+  component "Order Service\nOrchestrateur Saga" as OrderSvc
+  component "Payment Service" as PaymentSvc
+  component "Delivery Service" as DeliverySvc
+  component "Notification Service" as NotificationSvc
+}
+
+package "Messagerie événementielle" {
+  queue "Apache Kafka\nTopics métier" as Kafka
+  component "Patterns de messagerie\nOutbox / Inbox / Idempotence / DLQ" as MessagingPatterns
+}
+
+package "Persistance - PostgreSQL" {
+  database "user_db" as UserDB
+  database "restaurant_db" as RestaurantDB
+  database "order_db" as OrderDB
+  database "payment_db" as PaymentDB
+  database "delivery_db" as DeliveryDB
+  database "notification_db" as NotificationDB
+}
+
+package "Services externes" {
+  cloud "YouCan Pay\nPrestataire de paiement" as YouCanPay
+  cloud "Fournisseur e-mail" as EmailProvider
+  cloud "Fournisseur SMS" as SmsProvider
+  cloud "Service Push" as PushProvider
+}
+
+User --> Frontend : HTTPS
+Frontend --> Gateway : REST / HTTPS
+Gateway --> Security : validation JWT
+Gateway --> UserSvc : REST
+Gateway --> RestaurantSvc : REST
+Gateway --> OrderSvc : REST
+Gateway --> PaymentSvc : REST
+Gateway --> DeliverySvc : REST
+Gateway --> NotificationSvc : REST
+
+UserSvc ..> Eureka : enregistrement / découverte
+RestaurantSvc ..> Eureka : enregistrement / découverte
+OrderSvc ..> Eureka : enregistrement / découverte
+PaymentSvc ..> Eureka : enregistrement / découverte
+DeliverySvc ..> Eureka : enregistrement / découverte
+NotificationSvc ..> Eureka : enregistrement / découverte
+Gateway ..> Eureka : résolution des routes
+
+UserSvc ..> Config : configuration
+RestaurantSvc ..> Config : configuration
+OrderSvc ..> Config : configuration
+PaymentSvc ..> Config : configuration
+DeliverySvc ..> Config : configuration
+NotificationSvc ..> Config : configuration
+
+UserSvc --> UserDB : SQL / JPA
+RestaurantSvc --> RestaurantDB : SQL / JPA
+OrderSvc --> OrderDB : SQL / JPA
+PaymentSvc --> PaymentDB : SQL / JPA
+DeliverySvc --> DeliveryDB : SQL / JPA
+NotificationSvc --> NotificationDB : SQL / JPA
+
+UserSvc --> Kafka : événements utilisateur
+RestaurantSvc --> Kafka : événements restaurant
+OrderSvc --> Kafka : commandes / Saga
+PaymentSvc --> Kafka : paiements / remboursements
+DeliverySvc --> Kafka : affectations / livraisons
+NotificationSvc --> Kafka : consommation / résultats
+MessagingPatterns ..> Kafka : publication fiable / DLQ
+MessagingPatterns ..> UserSvc : appliqués dans chaque service
+MessagingPatterns ..> RestaurantSvc
+MessagingPatterns ..> OrderSvc
+MessagingPatterns ..> PaymentSvc
+MessagingPatterns ..> DeliverySvc
+MessagingPatterns ..> NotificationSvc
+
+PaymentSvc --> YouCanPay : API sécurisée
+YouCanPay --> PaymentSvc : webhook vérifié
+NotificationSvc --> EmailProvider : SMTP / API
+NotificationSvc --> SmsProvider : API
+NotificationSvc --> PushProvider : API
+
+note right of Security
+  Composant transversal de sécurité,
+  pas un septième microservice métier.
+end note
+
+note right of OrderSvc
+  Coordonne le processus métier :
+  paiement en ligne, validation restaurant,
+  livraison et compensations Saga.
+  Les états de paiement restent dans
+  Payment Service.
+end note
+
+note bottom of Kafka
+  Exemples de topics :
+  order-events, restaurant-events,
+  payment-events, delivery-events,
+  notification-events.
+  Chaque événement transporte eventId,
+  correlationId et schemaVersion.
+end note
+
+note bottom of PaymentDB
+  Montants monétaires en BigDecimal.
+  Devise métier FOODFLOW : MAD.
+  Confirmation de paiement par webhook
+  vérifié côté serveur.
+end note
+
+note bottom of UserDB
+  Chaque microservice possède ses données.
+  Pas de jointure SQL entre bases
+  ni de relation JPA inter-service.
+end note
+
+@enduml

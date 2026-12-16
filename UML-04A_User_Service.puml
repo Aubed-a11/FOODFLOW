@@ -1,0 +1,86 @@
+@startuml
+ title FOODFLOW - UML-04A : Diagramme de classes du User Service
+ skinparam classAttributeIconSize 0
+ skinparam packageStyle rectangle
+ hide methods
+
+ package "User Service" {
+
+   class User <<Entity>> {
+     - id: UUID
+     - firstName: String
+     - lastName: String
+     - email: String
+     - phoneNumber: String
+     - passwordHash: String
+     - role: UserRole
+     - status: UserStatus
+     - emailVerified: boolean
+     - createdAt: Instant
+     - updatedAt: Instant
+   }
+
+   class Address <<Entity>> {
+     - id: UUID
+     - userId: UUID
+     - label: String
+     - street: String
+     - city: String
+     - region: String
+     - country: String
+     - latitude: BigDecimal
+     - longitude: BigDecimal
+     - isDefault: boolean
+     - createdAt: Instant
+   }
+
+   class RefreshToken <<Entity>> {
+     - id: UUID
+     - userId: UUID
+     - tokenHash: String
+     - expiresAt: Instant
+     - revokedAt: Instant
+     - createdAt: Instant
+   }
+
+   enum UserRole {
+     CUSTOMER
+     RESTAURANT_OWNER
+     COURIER
+     ADMIN
+   }
+
+   enum UserStatus {
+     PENDING_VERIFICATION
+     ACTIVE
+     SUSPENDED
+     DISABLED
+   }
+
+   User "1" *-- "0..*" Address : possède
+   User "1" *-- "0..*" RefreshToken : sessions renouvelables
+   User --> UserRole
+   User --> UserStatus
+ }
+
+ note right of User
+   Un compte FOODFLOW unique.
+   passwordHash contient uniquement
+   un hash sécurisé, jamais le mot
+   de passe en clair.
+ end note
+
+ note bottom of Address
+   Les coordonnées GPS sont facultatives.
+   Une adresse appartient à un seul utilisateur.
+ end note
+
+ note bottom of RefreshToken
+   Stocker un hash du refresh token,
+   pas le jeton brut.
+   Révocation possible à la déconnexion.
+ end note
+
+ note "Les autres microservices référencent User.id (UUID) sans créer de relation JPA inter-service." as N1
+ N1 .. User
+@enduml

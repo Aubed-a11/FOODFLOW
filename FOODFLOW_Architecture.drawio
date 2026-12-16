@@ -1,0 +1,271 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-16T20:19:12.048079+00:00" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="architecture-globale" name="Architecture globale">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="FOODFLOW — Architecture microservices" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontSize=22;fontColor=#172033;spacing=8;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1500" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="clientzone" value="CLIENTS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;fontSize=15;fontColor=#172033;spacing=8;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="220" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="edgezone" value="ACCÈS &amp; SÉCURITÉ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#60A5FA;fontSize=15;fontColor=#172033;spacing=8;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="290" y="110" width="250" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="infraZone" value="SPRING CLOUD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#A78BFA;fontSize=15;fontColor=#172033;spacing=8;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="570" y="110" width="250" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="svcZone" value="MICROSERVICES MÉTIER" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#34D399;fontSize=15;fontColor=#172033;spacing=8;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="850" y="110" width="430" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="dataZone" value="MESSAGERIE &amp; DONNÉES" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#FB923C;fontSize=15;fontColor=#172033;spacing=8;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="110" width="250" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="web" value="Application Web&#10;React + TypeScript" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontSize=14;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="180" width="170" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="customer" value="Client / Restaurant / Livreur" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontSize=14;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="300" width="170" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="Interface administration" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontSize=14;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="420" width="170" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" value="Spring Cloud Gateway&#10;API Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=14;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="325" y="180" width="180" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="security" value="Spring Security + JWT&#10;Authentification / rôles" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=14;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="325" y="300" width="180" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="ratelimit" value="Validation • CORS&#10;Rate limiting" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#60A5FA;fontSize=14;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="325" y="430" width="180" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="eureka" value="Eureka Discovery&#10;Service Registry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontSize=14;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="600" y="175" width="190" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="config" value="Config Server&#10;Configuration centralisée" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontSize=14;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="600" y="275" width="190" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="resilience" value="Resilience4j&#10;Retry • Circuit Breaker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A78BFA;fontSize=14;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="600" y="375" width="190" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="actuator" value="Actuator + Micrometer&#10;Health &amp; métriques" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A78BFA;fontSize=14;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="600" y="475" width="190" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="User Service&#10;Profils &amp; comptes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="875" y="175" width="175" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="restaurant" value="Restaurant Service&#10;Restaurants &amp; menus" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="175" width="175" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="order" value="Order Service&#10;Commandes &amp; Saga" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="875" y="295" width="175" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="payment" value="Payment Service&#10;Intégration YouCan Pay" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="295" width="175" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="delivery" value="Delivery Service&#10;Affectation &amp; suivi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="875" y="415" width="175" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="notification" value="Notification Service&#10;Email / SMS / push" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="415" width="175" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="kafka" value="Apache Kafka&#10;Topics : order-events, payment-events,&#10;delivery-events, notification-events" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;fontSize=12;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1335" y="175" width="200" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="dbs" value="PostgreSQL — bases séparées&#10;user_db • restaurant_db&#10;order_db • payment_db&#10;delivery_db • notification_db" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;fontSize=12;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1335" y="325" width="200" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="youcan" value="YouCan Pay&#10;Checkout + Webhook vérifié" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EA580C;fontSize=12;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1335" y="485" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="obs" value="OBSERVABILITÉ : Prometheus • Grafana • Zipkin / Micrometer Tracing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=15;fontColor=#172033;spacing=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="665" width="700" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="docker" value="DÉPLOIEMENT : Docker + Docker Compose  |  Réseau interne  |  Variables d’environnement / secrets" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=13;fontColor=#172033;spacing=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="665" width="530" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="HTTPS / REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="web" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="customer" target="web">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="admin" target="web">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="JWT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="gateway" target="security">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="gateway" target="user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="gateway" target="restaurant">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="gateway" target="order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="gateway" target="payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="gateway" target="delivery">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="gateway" target="notification">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="enregistrement" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="user" target="eureka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="restaurant" target="eureka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="order" target="eureka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="payment" target="eureka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="delivery" target="eureka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="notification" target="eureka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="publie / consomme" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#D97706;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="order" target="kafka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="événements" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#D97706;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="restaurant" target="kafka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="événements" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#D97706;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="payment" target="kafka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="événements" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#D97706;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="delivery" target="kafka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="consomme" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#D97706;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="notification" target="kafka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="CRUD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="user" target="dbs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="CRUD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="restaurant" target="dbs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" value="CRUD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="order" target="dbs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" value="CRUD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="payment" target="dbs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="CRUD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="delivery" target="dbs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" value="CRUD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="notification" target="dbs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" value="API + webhook" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="payment" target="youcan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" value="protection" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7C3AED;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="resilience" target="order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" value="configuration" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7C3AED;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="config" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" value="métriques / traces" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="actuator" target="obs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" value="conteneurs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1" source="docker" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flux-commande-et-saga" name="Flux commande et Saga">
+    <mxGraphModel dx="1600" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="stitle" value="FOODFLOW — Flux de commande et Saga orchestrée" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontSize=22;fontColor=#172033;spacing=8;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1500" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="1. Client crée&#10;une commande" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="70" y="150" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="2. Order Service&#10;enregistre PENDING" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="320" y="150" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="3. Kafka :&#10;OrderCreated" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="570" y="150" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="4. Restaurant accepte&#10;ou refuse" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="820" y="150" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="5. Payment Service&#10;crée checkout YouCan Pay" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="150" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" value="6. Client paie sur&#10;YouCan Pay" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="150" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" value="7. Webhook vérifié&#10;par Payment Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="350" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" value="8. Kafka :&#10;PaymentSucceeded" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="350" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s9" value="9. Order Service&#10;confirme la commande" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="820" y="350" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s10" value="10. Delivery Service&#10;affecte un livreur" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="570" y="350" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s11" value="11. Kafka :&#10;DeliveryAssigned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="320" y="350" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s12" value="12. Notification Service&#10;notifie le client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=13;fontColor=#172033;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="70" y="350" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="se1" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#475569;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se2" value="événement" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#475569;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se3" value="Kafka" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#475569;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se4" value="acceptation" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#475569;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se5" value="URL checkout" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#475569;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s5" target="s6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se6" value="webhook" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#475569;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s6" target="s7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se7" value="événement" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#475569;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s7" target="s8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se8" value="Kafka" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#475569;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s8" target="s9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se9" value="commande" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#475569;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s9" target="s10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se10" value="événement" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#475569;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s10" target="s11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se11" value="Kafka" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#475569;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s11" target="s12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="failure" value="CAS D’ÉCHEC / COMPENSATION&#10;• Restaurant refuse : commande annulée&#10;• Paiement échoue : commande annulée&#10;• Aucun livreur : réessai ou statut « en attente »&#10;• Webhooks et événements traités de façon idempotente&#10;• Outbox Pattern, retries, DLQ et correlationId" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;fontSize=14;fontColor=#172033;spacing=8;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300" y="540" width="900" height="160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

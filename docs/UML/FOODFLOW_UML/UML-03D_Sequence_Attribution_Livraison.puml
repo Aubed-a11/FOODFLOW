@@ -1,0 +1,53 @@
+@startuml
+ title FOODFLOW - UML-03D Sequence attribution livraison et escalade admin
+ autonumber
+ actor Livreur
+ actor Administrateur as Admin
+ participant "Restaurant Service" as RS
+ participant "Kafka" as K
+ participant "Delivery Service" as DS
+ participant "Notification Service" as NS
+ participant "Scheduler / Retry" as SCH
+
+ RS -> K : OrderReadyForPickup(orderId, restaurantId)
+ K -> DS : OrderReadyForPickup
+ DS -> DS : Creer livraison AVAILABLE
+ DS -> K : DeliveryAvailable
+ K -> NS : DeliveryAvailable
+ NS -> Livreur : Notification proposition livraison
+
+ alt Un livreur accepte avant expiration
+   Livreur -> DS : POST /deliveries/{id}/accept
+   DS -> DS : Verifier disponibilite et verrouiller attribution
+   DS -> DS : Statut ASSIGNED
+   DS -> K : DeliveryAssigned
+   K -> NS : DeliveryAssigned
+   NS -> Livreur : Confirmation de mission
+ else Aucun livreur n'accepte
+   DS -> SCH : Planifier relance
+   SCH -> DS : Delai de relance atteint
+   DS -> K : DeliveryReopened
+   K -> NS : Nouvelle proposition
+   NS -> Livreur : Relancer les livreurs eligibles
+   alt Un livreur accepte apres relance
+     Livreur -> DS : Accepter livraison
+     DS -> DS : Verifier concurrence et attribuer atomiquement
+     DS -> K : DeliveryAssigned
+   else Toujours aucun livreur apres delai maximal
+     DS -> K : DeliveryAssignmentEscalated
+     K -> NS : Alerte administrateur
+     NS -> Admin : Intervention requise
+     Admin -> DS : Consulter livraison en attente
+     opt Attribution manuelle autorisee
+       Admin -> DS : Attribuer a un livreur
+       DS -> DS : Verifier eligibilite et attribuer
+       DS -> K : DeliveryAssigned
+     end
+   end
+ end
+ note over DS,SCH
+ Prevoir nombre maximal de relances, delai configurable,
+ verrouillage atomique contre les acceptations concurrentes,
+ expiration des propositions et journalisation.
+ end note
+@enduml

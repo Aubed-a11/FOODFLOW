@@ -1,0 +1,70 @@
+@startuml
+ title FOODFLOW - UML-03B Sequence paiement YouCan Pay et remboursement
+ autonumber
+ actor Client
+ participant "Frontend React" as UI
+ participant "API Gateway" as GW
+ participant "Order Service" as OS
+ participant "Kafka" as K
+ participant "Payment Service" as PS
+ participant "Restaurant Service" as RS
+ participant "YouCan Pay" as YCP
+ participant "Notification Service" as NS
+
+ OS -> K : PaymentRequested(orderId, amount, currency)
+ K -> PS : PaymentRequested
+ PS -> PS : Verifier montant et reference depuis commande
+ PS -> YCP : Creer session de paiement (API serveur)
+ YCP --> PS : checkoutUrl + providerReference
+ PS -> PS : Enregistrer PENDING
+ PS --> UI : checkoutUrl disponible via API
+ UI -> Client : Rediriger vers checkout securise
+ Client -> YCP : Effectuer le paiement
+ YCP -> YCP : Traiter le paiement
+ YCP -> PS : Webhook paiement (resultat)
+ PS -> PS : Verifier authenticite, montant, reference
+ PS -> PS : Dedoublonner webhook / idempotence
+ alt Paiement confirme
+   PS -> PS : Enregistrer CONFIRMED
+   PS -> K : PaymentSucceeded
+   K -> OS : PaymentSucceeded
+   OS -> OS : Autoriser la suite du processus
+   K -> NS : PaymentSucceeded
+   NS --> Client : Paiement confirme
+ else Paiement echoue
+   PS -> PS : Enregistrer FAILED
+   PS -> K : PaymentFailed
+   K -> OS : PaymentFailed
+   OS -> OS : Annuler commande selon regles metier
+   K -> NS : PaymentFailed
+   NS --> Client : Paiement non abouti
+ end
+
+ group Remboursement apres refus du restaurant, si paiement confirme
+   RS -> K : RestaurantOrderRejected
+   K -> OS : RestaurantOrderRejected
+   OS -> OS : Annuler commande
+   OS -> K : RefundRequested(orderId, paymentId, reason)
+   K -> PS : RefundRequested
+   PS -> PS : Verifier eligibilite et absence de remboursement precedent
+   PS -> YCP : Demander remboursement
+   YCP --> PS : Accuse de reception / refundReference
+   PS -> PS : Enregistrer REFUND_PENDING
+   YCP -> PS : Webhook resultat remboursement
+   PS -> PS : Verifier webhook et mettre a jour statut
+   alt Remboursement confirme
+     PS -> K : RefundSucceeded
+     K -> NS : RefundSucceeded
+     NS --> Client : Remboursement confirme
+   else Remboursement echoue
+     PS -> K : RefundFailed
+     K -> NS : RefundFailed
+     NS --> Client : Remboursement en attente de traitement
+   end
+ end
+ note over PS,YCP
+ Ne jamais faire confiance a la redirection navigateur.
+ Verifier le webhook selon la documentation officielle YouCan Pay.
+ Ne jamais stocker les donnees de carte.
+ end note
+@enduml

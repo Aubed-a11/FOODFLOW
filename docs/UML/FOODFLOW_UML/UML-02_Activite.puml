@@ -1,0 +1,124 @@
+@startuml
+ title FOODFLOW - UML-02 Diagramme d'activite final
+ skinparam shadowing false
+ skinparam activity {
+   BackgroundColor #F8FAFC
+   BorderColor #334155
+   DiamondBackgroundColor #FEF3C7
+   DiamondBorderColor #B45309
+   ArrowColor #475569
+ }
+ start
+ |Client|
+ :S'inscrire / se connecter;
+ :Consulter les restaurants et menus;
+ :Choisir les repas et l'adresse;
+ :Valider le panier;
+ |Order Service|
+ :Verifier les donnees et calculer le total;
+ :Creer commande PENDING_RESTAURANT;
+ :Publier OrderSubmitted;
+ |Client|
+ :Choisir le mode de paiement;
+ if (Paiement en ligne ?) then (oui)
+   |Payment Service|
+   :Creer une tentative de paiement;
+   :Demander une session YouCan Pay;
+   |Client|
+   :Payer sur la page securisee YouCan Pay;
+   |YouCan Pay|
+   :Traiter le paiement;
+   :Envoyer le webhook;
+   |Payment Service|
+   :Verifier signature, reference et montant;
+   if (Paiement confirme ?) then (oui)
+     :Enregistrer CONFIRMED;
+     :Publier PaymentSucceeded;
+   else (non)
+     :Enregistrer FAILED;
+     :Publier PaymentFailed;
+     |Order Service|
+     :Annuler la commande;
+     |Notification Service|
+     :Notifier l'echec du paiement;
+     stop
+   endif
+ else (paiement a la livraison)
+   |Payment Service|
+   :Enregistrer CASH_ON_DELIVERY;
+   :Statut A_COLLECTER;
+ endif
+ |Restaurant Service|
+ :Notifier le restaurateur;
+ :Examiner la commande;
+ if (Commande acceptee ?) then (oui)
+   :Publier RestaurantOrderAccepted;
+   |Order Service|
+   :Passer la commande a CONFIRMED;
+   |Restaurant Service|
+   :Preparer la commande;
+   :Publier OrderReadyForPickup;
+   |Delivery Service|
+   :Creer livraison AVAILABLE;
+   :Notifier les livreurs eligibles;
+   if (Un livreur accepte ?) then (oui)
+     :Attribuer la livraison;
+   else (non)
+     :Attendre le delai de relance;
+     :Relancer les livreurs;
+     if (Livreur accepte apres relance ?) then (oui)
+       :Attribuer la livraison;
+     else (non)
+       :Alerter l'administrateur;
+       :Attendre intervention / resolution;
+     endif
+   endif
+   |Livreur|
+   :Se rendre au restaurant;
+   :Recuperer la commande;
+   |Delivery Service|
+   :Enregistrer PICKED_UP;
+   |Livreur|
+   :Remettre la commande au client;
+   if (Paiement a la livraison ?) then (oui)
+     :Encaisser le montant;
+     :Confirmer l'encaissement;
+     |Payment Service|
+     :Enregistrer COLLECTED;
+   else (non)
+     |Delivery Service|
+     :Confirmer la remise;
+   endif
+   |Order Service|
+   :Passer la commande a DELIVERED;
+   |Notification Service|
+   :Notifier le client;
+   stop
+ else (non)
+   :Publier RestaurantOrderRejected;
+   |Order Service|
+   :Annuler la commande;
+   if (Un paiement en ligne a-t-il ete confirme ?) then (oui)
+     :Publier RefundRequested;
+     |Payment Service|
+     :Demander le remboursement a YouCan Pay;
+     |YouCan Pay|
+     :Traiter la demande de remboursement;
+     :Envoyer le resultat du remboursement;
+     |Payment Service|
+     :Verifier et enregistrer le resultat;
+     if (Remboursement confirme ?) then (oui)
+       :Statut REFUNDED;
+     else (non)
+       :Statut REFUND_FAILED;
+       :Declencher une alerte de suivi;
+     endif
+   else (non)
+     |Payment Service|
+     :Aucun remboursement requis;
+   endif
+   |Notification Service|
+   :Notifier le client de l'annulation;
+   stop
+ endif
+@enduml

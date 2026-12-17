@@ -1,0 +1,65 @@
+@startuml
+ title FOODFLOW - UML-03A Sequence commande, paiement et decision restaurant
+ autonumber
+ actor Client
+ participant "Frontend React" as UI
+ participant "API Gateway" as GW
+ participant "Order Service" as OS
+ participant "Kafka" as K
+ participant "Payment Service" as PS
+ participant "Restaurant Service" as RS
+ participant "Notification Service" as NS
+
+ Client -> UI : Valider panier et choisir le mode de paiement
+ UI -> GW : POST /api/orders
+ GW -> OS : POST /orders (JWT)
+ OS -> OS : Valider contenu, prix et adresse
+ OS -> OS : Enregistrer PENDING_RESTAURANT
+ OS -> K : Publier OrderSubmitted
+ OS --> UI : 202 Accepted (orderId, statut)
+ UI --> Client : Afficher commande en traitement
+
+ par Traitement du paiement
+   OS -> K : PaymentRequested (si paiement en ligne)
+   K -> PS : PaymentRequested
+   PS -> PS : Initialiser le paiement ou enregistrer CASH_ON_DELIVERY
+   note over PS
+   Le detail du checkout et du webhook
+   est decrit dans UML-03B / UML-03C.
+   end note
+ and Decision du restaurant
+   K -> RS : OrderSubmitted
+   RS -> RS : Verifier disponibilite et menu
+   RS -> NS : Demander notification restaurateur
+   NS --> RS : Notification envoyee
+   alt Restaurateur accepte
+     RS -> RS : Enregistrer ACCEPTED
+     RS -> K : RestaurantOrderAccepted
+     K -> OS : RestaurantOrderAccepted
+     OS -> OS : Verifier prerequis de paiement / mode COD
+     OS -> OS : Mettre a jour commande CONFIRMED
+     OS -> K : OrderConfirmed
+     K -> NS : OrderConfirmed
+     NS --> Client : Notification de confirmation
+   else Restaurateur refuse apres paiement confirme
+     RS -> RS : Enregistrer REJECTED
+     RS -> K : RestaurantOrderRejected
+     K -> OS : RestaurantOrderRejected
+     OS -> OS : Mettre a jour commande CANCELLED
+     OS -> K : RefundRequested (si paiement en ligne confirme)
+     K -> PS : RefundRequested
+     note over OS,PS
+     Si paiement a la livraison, aucun remboursement
+     n'est necessaire puisqu'aucun encaissement n'a eu lieu.
+     end note
+     OS -> K : OrderCancelled
+     K -> NS : OrderCancelled
+     NS --> Client : Notification d'annulation
+   end
+ end
+ note over OS,K
+ Publication fiable recommandee avec Outbox Pattern.
+ Les consommateurs doivent etre idempotents.
+ La confirmation de commande attend les prerequis metier.
+ end note
+@enduml

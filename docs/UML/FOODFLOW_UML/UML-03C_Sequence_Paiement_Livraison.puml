@@ -1,0 +1,39 @@
+@startuml
+ title FOODFLOW - UML-03C Sequence paiement a la livraison
+ autonumber
+ actor Client
+ actor Livreur
+ participant "Frontend React" as UI
+ participant "Order Service" as OS
+ participant "Kafka" as K
+ participant "Payment Service" as PS
+ participant "Delivery Service" as DS
+ participant "Notification Service" as NS
+
+ Client -> UI : Choisir paiement a la livraison
+ UI -> OS : Confirmer mode CASH_ON_DELIVERY
+ OS -> PS : Demander enregistrement du mode
+ PS -> PS : Creer paiement A_COLLECTER
+ PS -> K : PaymentCollectionPending
+ K -> OS : PaymentCollectionPending
+ OS -> OS : Continuer preparation et livraison
+
+ DS -> Livreur : Proposer livraison
+ Livreur -> DS : Accepter et livrer
+ DS -> Livreur : Confirmer remise au client
+ Livreur -> DS : POST /deliveries/{id}/cash-collection
+ DS -> K : CashCollected (deliveryId, paymentId, amount)
+ K -> PS : CashCollected
+ PS -> PS : Verifier montant, devise et unicite
+ PS -> PS : Enregistrer COLLECTED
+ PS -> K : PaymentCollected
+ K -> OS : PaymentCollected
+ OS -> OS : Cloturer la commande
+ K -> NS : OrderDelivered / PaymentCollected
+ NS --> Client : Confirmation de livraison et paiement
+ note over PS,DS
+ Le livreur ne modifie pas directement la base Payment.
+ Le Payment Service reste proprietaire du statut de paiement.
+ Une preuve d'encaissement et une trace d'audit sont conservees.
+ end note
+@enduml
